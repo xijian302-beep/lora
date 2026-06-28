@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lora-one-road"
+version = "0.1.0"
+description = "Local MVP pipeline for LoRA dataset preparation and training command orchestration."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "LoraOneRoad Contributors" }]
+dependencies = [
+  "typer>=0.12.0",
+  "PyYAML>=6.0.1",
+  "Pillow>=10.0.0",
+  "opencv-python-headless>=4.8.0",
+  "ImageHash>=4.3.1",
+  "numpy>=1.24.0",
+  "tomli>=2.0.0; python_version < '3.11'",
+]
+
+[project.scripts]
+lora-one-road = "lora_one_road.cli:app"
+lora-one-road-gui = "lora_one_road.gui:main"
+
+[tool.setuptools.packages.find]
+include = ["lora_one_road*"]
+
+[tool.setuptools.package-data]
+lora_one_road = ["presets/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

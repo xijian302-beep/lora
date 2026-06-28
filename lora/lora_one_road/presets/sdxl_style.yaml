@@ -1,0 +1,15 @@
+name: sdxl_style
+base_model_type: sdxl
+train_type: style
+resolution: 1024
+network_dim: 16
+network_alpha: 8
+unet_lr: 0.0001
+text_encoder_lr: 0.00005
+batch_size: 1
+epochs: 8
+save_every_n_epochs: 1
+mixed_precision: fp16
+optimizer: AdamW8bit
+base_model_path: ""
+output_name: ""
